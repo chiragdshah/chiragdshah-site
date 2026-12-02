@@ -19,10 +19,8 @@
 # Short links: easy to say on a podcast or print on a slide. 302 (not 301) so
 # browsers don't cache them and a destination can change without reprinting.
 # Must sit above the /* catch-all below, which would otherwise swallow them.
-[[redirects]]
-  from = "/book"
-  to = "https://cal.com/chiragdshah/intro"
-  status = 302
+# /book itself is a page on this site (the embedded intro call, src/BookPage.tsx),
+# served by the /* catch-all below.
 
 # One booking page per hat; each writes to that hat's own calendar.
 [[redirects]]
@@ -40,11 +38,9 @@
   to = "https://cal.com/chiragdshah/meet"
   status = 302
 
-# A mistyped /book/<anything> still lands on a booking page (the intro call).
-[[redirects]]
-  from = "/book/*"
-  to = "https://cal.com/chiragdshah/intro"
-  status = 302
+# A mistyped /book/<anything> falls through to the /* catch-all, and src/App.tsx shows the
+# embedded intro call for it. (A "/book/*" → "/book" rule can't be used: the splat also
+# matches /book itself, so Netlify sees a loop and serves a 404.)
 
 [[redirects]]
   from = "/essays"
