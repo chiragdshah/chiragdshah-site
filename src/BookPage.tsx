@@ -41,7 +41,11 @@ export function BookPage() {
         >
           Chirag D. Shah · Crestwood Digital
         </a>
-        <h1 className="cw-display mt-1 text-2xl font-bold text-white md:text-3xl">Book a 20-minute intro call</h1>
+        {/* Plain o's: .cw-display turns on the font's ss01 alternates, whose curled o read
+            oddly in "Book" and "intro". The card's own heading has no o's, so it keeps ss01. */}
+        <h1 className="cw-display mt-1 text-2xl font-bold text-white md:text-3xl" style={{ fontFeatureSettings: "normal" }}>
+          Book a 20-minute intro call
+        </h1>
       </header>
 
       {/* Cal.com draws its own card, so no border here (two frames looked boxed-in). */}
