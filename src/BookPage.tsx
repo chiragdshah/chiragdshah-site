@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
-import photo from "./assets/chirag-shah.webp";
 
 /**
  * chiragdshah.com/book (2026-12-01): the Crestwood intro call, embedded so prospects stay on
@@ -34,20 +33,15 @@ export function BookPage() {
     <main className="cw-card relative flex min-h-[100svh] flex-col items-center overflow-hidden px-4 pb-10 pt-8 md:pt-12">
       <div aria-hidden className="cw-mark" />
 
-      <header className="relative flex w-full max-w-4xl items-center gap-4 px-2">
-        <a href="/" aria-label="Back to Chirag D. Shah's card" className="shrink-0">
-          <img
-            src={photo}
-            alt=""
-            width={600}
-            height={600}
-            className="h-14 w-14 rounded-full border-2 border-white/15 object-cover md:h-16 md:w-16"
-          />
+      {/* No photo here: Cal.com's details panel already shows it, and two read as a glitch. */}
+      <header className="relative flex w-full max-w-4xl flex-col px-2">
+        <a
+          href="/"
+          className="cw-mono text-[11px] uppercase tracking-[0.18em] text-[#ea580c] hover:text-white"
+        >
+          Chirag D. Shah · Crestwood Digital
         </a>
-        <div className="flex flex-col">
-          <p className="cw-mono text-[11px] uppercase tracking-[0.18em] text-[#ea580c]">Chirag D. Shah · Crestwood Digital</p>
-          <h1 className="cw-display mt-1 text-2xl font-bold text-white md:text-3xl">Book a 20-minute intro call</h1>
-        </div>
+        <h1 className="cw-display mt-1 text-2xl font-bold text-white md:text-3xl">Book a 20-minute intro call</h1>
       </header>
 
       {/* Cal.com draws its own card, so no border here (two frames looked boxed-in). */}
