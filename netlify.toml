@@ -19,10 +19,8 @@
 # Short links: easy to say on a podcast or print on a slide. 302 (not 301) so
 # browsers don't cache them and a destination can change without reprinting.
 # Must sit above the /* catch-all below, which would otherwise swallow them.
-[[redirects]]
-  from = "/book"
-  to = "https://cal.com/chiragdshah/intro"
-  status = 302
+# /book itself is a page on this site (the embedded intro call, src/BookPage.tsx),
+# served by the /* catch-all below.
 
 # One booking page per hat; each writes to that hat's own calendar.
 [[redirects]]
@@ -40,10 +38,10 @@
   to = "https://cal.com/chiragdshah/meet"
   status = 302
 
-# A mistyped /book/<anything> still lands on a booking page (the intro call).
+# A mistyped /book/<anything> still lands on a booking page (the embedded intro call).
 [[redirects]]
   from = "/book/*"
-  to = "https://cal.com/chiragdshah/intro"
+  to = "/book"
   status = 302
 
 [[redirects]]

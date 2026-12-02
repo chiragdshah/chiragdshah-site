@@ -54,7 +54,7 @@ const UTM = "utm_source=chiragdshah&utm_medium=referral";
 const actions: { label: string; href: string; Icon: Icon; external?: boolean; primary?: boolean }[] = [
   { label: "Save contact", href: "/chirag-shah.vcf", Icon: ContactIcon, primary: true },
   { label: "Email", href: "mailto:chirag@crestwood.digital", Icon: MailIcon },
-  { label: "Book a call", href: "https://cal.com/chiragdshah/intro", Icon: CalendarIcon, external: true },
+  { label: "Book a call", href: "/book", Icon: CalendarIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/chiragdshah/", Icon: LinkedInIcon, external: true },
   { label: "X", href: "https://x.com/chiragdshah", Icon: XIcon, external: true },
 ];
