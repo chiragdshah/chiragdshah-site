@@ -23,8 +23,11 @@
 # served by the /* catch-all below.
 
 # One booking page per hat; each writes to that hat's own calendar.
+# /book is the gate for new people (20 min, qualifying questions, 24h notice, 2/day);
+# /book/client is the open door for people already working with Crestwood
+# (15/30/60 min, 2h notice, no daily cap).
 [[redirects]]
-  from = "/book/crestwood"
+  from = "/book/client"
   to = "https://cal.com/chiragdshah/cd"
   status = 302
 
