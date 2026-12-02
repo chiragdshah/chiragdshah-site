@@ -4,7 +4,7 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 /**
  * chiragdshah.com/book (2026-12-01): the Crestwood intro call, embedded so prospects stay on
  * Chirag's domain and inside the Crestwood brand from first click to booked. The other
- * personas (/book/crestwood, /book/pmi, /book/personal) are still plain redirects to
+ * personas (/book/client, /book/pmi, /book/personal) are still plain redirects to
  * cal.com in netlify.toml; embed them the same way if this one earns it.
  */
 
