@@ -65,6 +65,12 @@
   to = "/index.html"
   status = 200
 
+# /links is Chirag's own copy-and-paste sheet: unlisted, so keep it out of search.
+[[headers]]
+  for = "/links"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # The contact file behind "Save contact": phones open text/vcard as "add to contacts".
 [[headers]]
   for = "/chirag-shah.vcf"
