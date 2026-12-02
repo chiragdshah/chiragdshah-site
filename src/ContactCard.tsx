@@ -85,7 +85,7 @@ export function ContactCard() {
         Chirag D. Shah
       </motion.h1>
       <motion.p {...rise(0.14)} className="cw-mono relative mt-3 text-center text-xs uppercase tracking-[0.18em] text-[#ea580c]">
-        Founder · Crestwood Digital
+        Founder &amp; CEO · Crestwood Digital
       </motion.p>
       <motion.p {...rise(0.2)} className="relative mt-3 text-center text-[15px] text-slate-300">
         AI for publishing and media teams.
