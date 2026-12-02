@@ -38,11 +38,9 @@
   to = "https://cal.com/chiragdshah/meet"
   status = 302
 
-# A mistyped /book/<anything> still lands on a booking page (the embedded intro call).
-[[redirects]]
-  from = "/book/*"
-  to = "/book"
-  status = 302
+# A mistyped /book/<anything> falls through to the /* catch-all, and src/App.tsx shows the
+# embedded intro call for it. (A "/book/*" → "/book" rule can't be used: the splat also
+# matches /book itself, so Netlify sees a loop and serves a 404.)
 
 [[redirects]]
   from = "/essays"
