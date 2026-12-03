@@ -123,14 +123,23 @@ export function ContactCard() {
         <ArrowIcon className="h-5 w-5 shrink-0 text-[#ea580c] transition group-hover:translate-x-0.5" />
       </motion.a>
 
-      <motion.button
+      {/* Quiet secondary links: the card's job is still Crestwood, so Speaking stays a text link. */}
+      <motion.div
         {...rise(0.44)}
-        type="button"
-        onClick={() => qrDialog.current?.showModal()}
-        className="cw-mono relative mt-6 text-xs uppercase tracking-[0.16em] text-slate-400 underline decoration-slate-600 underline-offset-4 hover:text-white"
+        className="cw-mono relative mt-6 flex items-center gap-4 text-xs uppercase tracking-[0.16em] text-slate-400"
       >
-        Show QR code to share
-      </motion.button>
+        <a href="/speaking" className="underline decoration-slate-600 underline-offset-4 hover:text-white">
+          Speaking
+        </a>
+        <span aria-hidden className="text-slate-600">·</span>
+        <button
+          type="button"
+          onClick={() => qrDialog.current?.showModal()}
+          className="uppercase tracking-[0.16em] underline decoration-slate-600 underline-offset-4 hover:text-white"
+        >
+          Show QR code to share
+        </button>
+      </motion.div>
 
       <img
         src="/brand/crestwood-horizontal-white.svg"

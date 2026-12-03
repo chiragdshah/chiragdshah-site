@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import photo from "./assets/chirag-shah.webp";
-import { CopyRow } from "./CopyRow";
-import { BIO_LONG, BIO_MEDIUM, BIO_SHORT, SPEAKING_EMAIL } from "./speakerKit";
+import { BIO_LONG, BIO_MEDIUM, SPEAKING_EMAIL } from "./speakerKit";
 
 /**
  * chiragdshah.com/speaking (2026-12-03): the speaker page. One link for CFP forms,
- * Sessionize and organizers: talks, proof, a speaking sample, past appearances and a
- * self-serve speaker kit. Unlike /links it's meant to be found, so it's indexed.
+ * Sessionize and organizers: talks, proof, a speaking sample, past appearances, and a
+ * bio and headshot for the program (read-only; Copy buttons live on /links). Unlike /links it's meant to be found, so it's indexed.
  *
  * Source of truth for talks, bios and credits: chirag-os context/personal-speaker-kit.md.
  * Topic 5 (trust and provenance) is held back until client work backs it.
@@ -102,7 +101,7 @@ const sections = [
   { id: "why", label: "Why listen" },
   { id: "watch", label: "Watch" },
   { id: "appearances", label: "Appearances" },
-  { id: "kit", label: "Speaker kit" },
+  { id: "organizers", label: "For organizers" },
 ];
 
 const eyebrow = "cw-mono text-[11px] uppercase tracking-[0.18em] text-[#ea580c]";
@@ -129,6 +128,55 @@ function TalkCard({ t }: { t: Talk }) {
         </button>
       </div>
     </article>
+  );
+}
+
+function ForOrganizers() {
+  const [longBio, setLongBio] = useState(false);
+  return (
+    <section id="organizers" className="mt-14 scroll-mt-6">
+      <p className={eyebrow}>For organizers</p>
+      <h2 className={h2} style={plainO}>
+        Bio and headshot for your program
+      </h2>
+      <div className="mt-6 grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:grid-cols-[180px_1fr] md:p-6">
+        <div className="flex flex-col items-start gap-3">
+          <img
+            src="/chirag-shah-hires.jpg"
+            alt="Headshot of Chirag D. Shah"
+            width={1600}
+            height={1600}
+            loading="lazy"
+            className="w-36 rounded-xl border border-white/10 object-cover md:w-full"
+          />
+          <a
+            href="/chirag-shah-hires.jpg"
+            download="chirag-shah-headshot.jpg"
+            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+          >
+            Download headshot
+          </a>
+          <p className="text-xs text-slate-500">1600×1600 JPG</p>
+        </div>
+        <div>
+          <p className="text-[15px] font-semibold text-white">Chirag D. Shah, Founder &amp; CEO, Crestwood Digital</p>
+          <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-slate-300">
+            {longBio ? BIO_LONG : BIO_MEDIUM}
+          </p>
+          <button
+            type="button"
+            onClick={() => setLongBio(!longBio)}
+            aria-expanded={longBio}
+            className="cw-mono mt-3 text-[11px] uppercase tracking-[0.14em] text-[#ea580c] underline underline-offset-4 hover:text-white"
+          >
+            {longBio ? "Show the shorter bio" : "Read the longer bio"}
+          </button>
+          <p className="mt-5 border-t border-white/10 pt-4 text-sm text-slate-400">
+            Based in the NYC area. Happy to travel; virtual works too.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -280,30 +328,8 @@ export function SpeakingPage() {
           </ul>
         </section>
 
-        {/* Speaker kit */}
-        <section id="kit" className="mt-14 scroll-mt-6">
-          <p className={eyebrow}>Speaker kit</p>
-          <h2 className={h2} style={plainO}>
-            Everything for the program
-          </h2>
-          <p className="mt-2 text-[15px] text-slate-400">Copy what you need. No need to email for it.</p>
-          <ul className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-1">
-            <CopyRow label="Name and title" value="Chirag D. Shah, Founder & CEO, Crestwood Digital" long />
-            <CopyRow label="Short bio" value={BIO_SHORT} long note="~30 words" />
-            <CopyRow label="Medium bio" value={BIO_MEDIUM} long note="~70 words" />
-            <CopyRow label="Long bio" value={BIO_LONG} long note="~160 words · copies in full" />
-            <CopyRow
-              label="Headshot"
-              value="https://chiragdshah.com/chirag-shah-hires.jpg"
-              display="chiragdshah.com/chirag-shah-hires.jpg"
-              href="/chirag-shah-hires.jpg"
-              note="1600×1600 JPG"
-              download="/chirag-shah-hires.jpg"
-            />
-            <CopyRow label="Location and travel" value="NYC area. Happy to travel; virtual works too." long />
-            <CopyRow label="LinkedIn" value="https://www.linkedin.com/in/chiragdshah/" href="https://www.linkedin.com/in/chiragdshah/" />
-          </ul>
-        </section>
+        {/* For organizers: a press-kit section, read-only. Copy buttons live on /links, Chirag's own sheet. */}
+        <ForOrganizers />
 
         {/* Contact */}
         <section className="mt-14 rounded-2xl bg-white p-6 text-[#020617] md:p-8">
