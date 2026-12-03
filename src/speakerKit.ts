@@ -14,7 +14,7 @@ export const BIO_LONG = `Chirag Shah is Founder & CEO of Crestwood Digital, wher
 
 Before Crestwood, Chirag spent 20+ years in enterprise IT and program leadership: delivery for $15B+ companies (Kenvue), sales platforms for 500+ field users (Janssen), and claims systems across LATAM and EMEA (Chubb). He's PMP, CSM, and AIPM certified.
 
-After a 15-year coding hiatus, he taught himself to ship again with AI-assisted ("vibe coding") development, and now builds the tools Crestwood runs for its clients. He writes The Mediaite AI Newsletter and co-hosts Question Everything (Except This Podcast!), a philosophy podcast on meaning, purpose, and truth.`;
+After a 15-year coding hiatus, he taught himself to ship again with AI-assisted development, and now builds the tools Crestwood runs for its clients. He writes The Mediaite AI Newsletter and co-hosts Question Everything (Except This Podcast!), a philosophy podcast on meaning, purpose, and truth.`;
 
 export const WHY_ME =
   "I don't just advise on AI — I ship it, for clients and for myself, and I can show the production systems, not just the deck.";
