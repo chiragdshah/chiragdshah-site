@@ -43,7 +43,7 @@ const groups: { title: string; hint?: string; items: CopyItem[] }[] = [
       url("https://chiragdshah.com", "Personal site", "The contact card"),
       url("https://chiragdshah.com/speaking", "Speaker page", "Talks, past appearances, bios and headshots"),
       url("https://cshah.substack.com", "Essays", "Substack"),
-      url("https://questioneverythingetp.com", "Podcast", "Question Everything"),
+      url("https://questioneverythingetp.com", "Podcast", "Question Everything (Except This Podcast!)"),
     ],
   },
   {

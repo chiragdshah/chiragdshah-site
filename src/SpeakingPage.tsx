@@ -39,7 +39,7 @@ const talks: Talk[] = [
     audience: "AI builders",
     title: "Vibe coding after a 15-year hiatus: what a non-engineer can and can't ship",
     pitch:
-      "I stopped writing code in 2010. In 2025 I shipped a Chrome extension and an AI conference app with AI-assisted development. Here's what that gap taught me.",
+      "I stopped writing code in 2010. Now I ship production tools for publishers with AI-assisted development. Here's what that gap taught me.",
     abstract:
       "\"Vibe coding\" gets treated as either a toy or a threat to engineers. Neither is right. This is a builder's honest account of using AI tools to ship real, used software after a long coding gap: where AI-assisted development genuinely closes the gap between idea and shipped product, where it quietly creates technical debt a non-engineer can't see coming, and which judgment calls still need a human in the loop.",
     fit: "Builder and maker tracks · general tech events",
@@ -88,7 +88,7 @@ const appearances: { what: string; where: string; when: string; href?: string; c
     when: "May 2026",
   },
   {
-    what: "Co-host: Question Everything, a philosophy podcast on meaning, purpose and truth",
+    what: "Co-host: Question Everything (Except This Podcast!), a philosophy podcast on meaning, purpose and truth",
     where: "Spotify, Apple Podcasts, YouTube",
     when: "Ongoing",
     href: "https://questioneverythingetp.com",
