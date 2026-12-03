@@ -43,6 +43,12 @@ const XIcon: Icon = ({ className }) => (
     <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" />
   </svg>
 );
+const MicIcon: Icon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    <rect x="9" y="3" width="6" height="11" rx="3" {...stroke} />
+    <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" {...stroke} />
+  </svg>
+);
 const ArrowIcon: Icon = ({ className }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden>
     <path d="M5 12h14M13 6l6 6-6 6" {...stroke} />
@@ -51,12 +57,15 @@ const ArrowIcon: Icon = ({ className }) => (
 
 const UTM = "utm_source=chiragdshah&utm_medium=referral";
 
-const actions: { label: string; href: string; Icon: Icon; external?: boolean; primary?: boolean }[] = [
-  { label: "Save contact", href: "/chirag-shah.vcf", Icon: ContactIcon, primary: true },
-  { label: "Email", href: "mailto:chirag@crestwood.digital", Icon: MailIcon },
-  { label: "Book a call", href: "/book", Icon: CalendarIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/chiragdshah/", Icon: LinkedInIcon, external: true },
-  { label: "X", href: "https://x.com/chiragdshah", Icon: XIcon, external: true },
+// Six-column grid: Save contact spans the row; the two ways to work with Chirag (a call,
+// a talk) pair up at half width; the three ways to reach him share the last row.
+const actions: { label: string; href: string; Icon: Icon; external?: boolean; primary?: boolean; span: string }[] = [
+  { label: "Save contact", href: "/chirag-shah.vcf", Icon: ContactIcon, primary: true, span: "col-span-6" },
+  { label: "Book a call", href: "/book", Icon: CalendarIcon, span: "col-span-3" },
+  { label: "Speaking", href: "/speaking", Icon: MicIcon, span: "col-span-3" },
+  { label: "Email", href: "mailto:chirag@crestwood.digital", Icon: MailIcon, span: "col-span-2" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/chiragdshah/", Icon: LinkedInIcon, external: true, span: "col-span-2" },
+  { label: "X", href: "https://x.com/chiragdshah", Icon: XIcon, external: true, span: "col-span-2" },
 ];
 
 const rise = (delay: number) => ({
@@ -91,17 +100,17 @@ export function ContactCard() {
         AI for publishing and media teams.
       </motion.p>
 
-      <motion.div {...rise(0.28)} className="relative mt-8 grid w-full max-w-sm grid-cols-2 gap-3">
-        {actions.map(({ label, href, Icon, external, primary }) => (
+      <motion.div {...rise(0.28)} className="relative mt-8 grid w-full max-w-sm grid-cols-6 gap-3">
+        {actions.map(({ label, href, Icon, external, primary, span }) => (
           <a
             key={label}
             href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
             className={
-              "flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:translate-y-0.5 " +
+              `${span} flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold transition active:translate-y-0.5 ` +
               (primary
-                ? "col-span-2 bg-[#ea580c] text-white shadow-lg shadow-[#ea580c]/20 hover:bg-[#c2410c]"
+                ? "bg-[#ea580c] text-white shadow-lg shadow-[#ea580c]/20 hover:bg-[#c2410c]"
                 : "border border-white/15 bg-white/5 text-white hover:border-white/30 hover:bg-white/10")
             }
           >
