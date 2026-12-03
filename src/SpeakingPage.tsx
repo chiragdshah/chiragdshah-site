@@ -37,11 +37,11 @@ const talks: Talk[] = [
   },
   {
     audience: "AI builders",
-    title: "Vibe coding after a 15-year hiatus: what a non-engineer can and can't ship",
+    title: "Back to building after 15 years: shipping production tools with AI",
     pitch:
       "I stopped writing code in 2010. Now I ship production tools for publishers with AI-assisted development. Here's what that gap taught me.",
     abstract:
-      "\"Vibe coding\" gets treated as either a toy or a threat to engineers. Neither is right. This is a builder's honest account of using AI tools to ship real, used software after a long coding gap: where AI-assisted development genuinely closes the gap between idea and shipped product, where it quietly creates technical debt a non-engineer can't see coming, and which judgment calls still need a human in the loop.",
+      "AI-assisted development gets treated as either a toy or a threat to engineers. Neither is right. This is a builder's honest account of coming back to software after a 15-year gap and shipping tools a working publisher runs every day: where AI genuinely closes the gap between idea and production, where it quietly creates technical debt that's easy to miss, and which judgment calls still need a human in the loop.",
     fit: "Builder and maker tracks · general tech events",
   },
   {
