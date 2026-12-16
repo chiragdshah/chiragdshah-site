@@ -51,6 +51,11 @@
   status = 302
 
 [[redirects]]
+  from = "/podcast"
+  to = "https://questioneverythingetp.com"
+  status = 302
+
+[[redirects]]
   from = "/in"
   to = "https://www.linkedin.com/in/chiragdshah/"
   status = 302
