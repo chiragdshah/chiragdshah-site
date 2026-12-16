@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { CopyRow, type CopyItem } from "./CopyRow";
+import { QrCodes } from "./QrCodes";
 import { BIO_LONG, BIO_MEDIUM, BIO_SHORT, HELLO_EMAIL, SPEAKING_EMAIL, WHY_ME } from "./speakerKit";
 
 /**
@@ -10,6 +11,7 @@ import { BIO_LONG, BIO_MEDIUM, BIO_SHORT, HELLO_EMAIL, SPEAKING_EMAIL, WHY_ME } 
  *
  * Sources of truth: the short links mirror netlify.toml; the form answers, bios and headshot
  * come from chirag-os context/personal-speaker-kit.md. Update both places together.
+ * The QR codes (2026-12-16) come from src/qr-codes.json + scripts/build-qr.py.
  */
 
 
@@ -23,7 +25,8 @@ const short = (path: string, label: string, note: string): CopyItem => ({
 
 const url = (u: string, label: string, note?: string): CopyItem => ({ label, value: u, href: u, note });
 
-const groups: { title: string; hint?: string; items: CopyItem[] }[] = [
+// A group shows Copy rows, or (qr) the QR code grid.
+const groups: { title: string; hint?: string; items?: CopyItem[]; qr?: true }[] = [
   {
     title: "Booking",
     items: [
@@ -53,7 +56,13 @@ const groups: { title: string; hint?: string; items: CopyItem[] }[] = [
       short("/in", "LinkedIn", "→ linkedin.com/in/chiragdshah"),
       short("/x", "X", "→ x.com/chiragdshah"),
       short("/essays", "Essays", "→ Substack"),
+      short("/podcast", "Podcast", "→ questioneverythingetp.com"),
     ],
+  },
+  {
+    title: "QR codes",
+    hint: "Tap one to show it full size for someone to scan, or to download it for print or slides.",
+    qr: true,
   },
   {
     title: "Form answers",
@@ -139,11 +148,15 @@ export function LinksPage() {
           >
             <h2 className="cw-mono pt-3 text-[11px] uppercase tracking-[0.18em] text-slate-400">{g.title}</h2>
             {g.hint && <p className="mt-1 text-xs text-slate-500">{g.hint}</p>}
-            <ul>
-              {g.items.map((item) => (
-                <CopyRow key={g.title + item.label} {...item} />
-              ))}
-            </ul>
+            {g.qr ? (
+              <QrCodes />
+            ) : (
+              <ul>
+                {g.items?.map((item) => (
+                  <CopyRow key={g.title + item.label} {...item} />
+                ))}
+              </ul>
+            )}
           </section>
         ))}
       </div>

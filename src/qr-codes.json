@@ -1,0 +1,8 @@
+[
+  { "slug": "card", "label": "Card", "url": "https://chiragdshah.com", "note": "The card: call, text, save contact, book" },
+  { "slug": "book", "label": "Intro call", "url": "https://chiragdshah.com/book", "note": "20 min with Crestwood" },
+  { "slug": "linkedin", "label": "LinkedIn", "url": "https://chiragdshah.com/in", "note": "Connect on LinkedIn" },
+  { "slug": "podcast", "label": "Podcast", "url": "https://chiragdshah.com/podcast", "note": "Question Everything (Except This Podcast!)" },
+  { "slug": "speaking", "label": "Speaking", "url": "https://chiragdshah.com/speaking", "note": "Talks, bios and headshots" },
+  { "slug": "essays", "label": "Essays", "url": "https://chiragdshah.com/essays", "note": "Substack" }
+]
